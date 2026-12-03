@@ -1,0 +1,99 @@
+body {
+    background-color: hsl(0, 0%, 6%);
+    color: aliceblue;
+    min-height: 100vh;
+}
+
+.user-card {
+    max-width: 420px;
+    background-color: hsl(0, 0%, 12%);
+    color: aliceblue;
+    border: 1px solid hsl(0, 0%, 22%);
+}
+
+.user-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: hsl(0, 0%, 90%);
+}
+
+.social-btn i {
+    margin-right: 6px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: hsl(0, 0%, 60%);
+    font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid hsl(0, 0%, 30%);
+}
+
+/* ---------- Productos ---------- */
+.product-card {
+    background-color: hsl(0, 0%, 12%);
+    color: aliceblue;
+    border: 1px solid hsl(0, 0%, 22%);
+    overflow: hidden;
+}
+
+.product-main-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: hsl(0, 0%, 18%);
+}
+
+.product-thumbs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: hsl(0, 0%, 9%);
+}
+
+.product-thumbs img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Vista previa de imágenes en el formulario */
+.image-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.thumb {
+    position: relative;
+    width: 96px;
+    height: 96px;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid hsl(0, 0%, 30%);
+}
+
+.thumb-remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    padding: 0 5px;
+    line-height: 1.4;
+}

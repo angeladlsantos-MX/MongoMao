@@ -1,0 +1,33 @@
+{
+  "base_de_datos": "tienda_db",
+  "colecciones": {
+    "usuarios": {
+      "ejemplo": {
+        "nombre": "Juan Pérez",
+        "correo": "juan@empresa.com",
+        "edad": 25,
+        "password": "$2y$10$... (hash generado con password_hash)",
+        "foto": "uploads/usuarios/3f9a1c2b7d.jpg",
+        "fecha_registro": "2026-10-06T12:00:00Z"
+      }
+    },
+    "productos": {
+      "ejemplo": {
+        "codigo": "P001",
+        "nombre": "Laptop Dell",
+        "descripcion": "Laptop para oficina",
+        "categoria": "Tecnología",
+        "cantidad": 15,
+        "precio": 18500,
+        "foto": "uploads/productos/8c1d4e5f6a.jpg",
+        "fecha_registro": "2026-10-06T12:00:00Z"
+      }
+    }
+  },
+  "indices_recomendados_mongosh": [
+    "use tienda_db",
+    "db.usuarios.createIndex({ correo: 1 }, { unique: true })",
+    "db.productos.createIndex({ codigo: 1 }, { unique: true })"
+  ],
+  "exportar_con_mongodump": "mongodump --db tienda_db --out base_de_datos/dump"
+}

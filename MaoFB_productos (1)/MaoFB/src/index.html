@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireApp - Firebase Auth</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">FireApp</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Se muestran SOLO sin sesión -->
+                    <li class="nav-item logged-out d-none">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#signin-modal">
+                            <i class="bi bi-box-arrow-in-right"></i> Sign In
+                        </a>
+                    </li>
+                    <li class="nav-item logged-out d-none">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#signup-modal">
+                            <i class="bi bi-person-plus"></i> Sign Up
+                        </a>
+                    </li>
+                    <!-- Se muestra SOLO con sesión -->
+                    <li class="nav-item logged-in d-none">
+                        <a class="nav-link" href="#" id="logout">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container py-5">
+        <!-- Sin sesión -->
+        <section id="guest-view" class="text-center d-none">
+            <h1 class="mb-3">Bienvenido a FireApp</h1>
+            <p class="text-secondary">Inicia sesión o crea una cuenta para continuar.</p>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signin-modal">Iniciar sesión</button>
+        </section>
+
+        <!-- Con sesión -->
+        <section id="user-view" class="d-none">
+            <div class="card user-card mx-auto text-center p-4">
+                <img id="user-photo" src="" alt="Foto de perfil" class="user-photo mx-auto mb-3">
+                <h4 id="user-name" class="mb-1"></h4>
+                <p id="user-email" class="text-secondary small mb-2"></p>
+                <span id="user-provider" class="badge text-bg-primary mx-auto"></span>
+            </div>
+
+            <!-- Módulo de productos (solo con sesión). Se oculta y se vacía al cerrar sesión -->
+            <div id="products-view" class="mt-5 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 mb-0">Mis productos</h2>
+                    <button type="button" class="btn btn-primary" id="new-product-btn">
+                        <i class="bi bi-plus-lg"></i> Nuevo producto
+                    </button>
+                </div>
+                <div id="products-list" class="row g-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Sign In -->
+    <div class="modal fade" id="signin-modal" tabindex="-1" aria-labelledby="signin-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" data-bs-theme="dark">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="signin-title">Sign In</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signin-form">
+                        <label for="signin-email" class="form-label">Email:</label>
+                        <input type="email" id="signin-email" placeholder="correo@ejemplo.com" required class="form-control mb-3" autocomplete="email">
+
+                        <label for="signin-password" class="form-label">Password:</label>
+                        <input type="password" id="signin-password" placeholder="******" required class="form-control mb-3" autocomplete="current-password">
+
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+
+                    <div class="divider my-3"><span>o continúa con</span></div>
+
+                    <button type="button" class="btn btn-light w-100 mb-2 social-btn" id="google-btn">
+                        <i class="bi bi-google"></i> Google
+                    </button>
+                    <button type="button" class="btn btn-secondary w-100 mb-2 social-btn" id="github-btn">
+                        <i class="bi bi-github"></i> GitHub
+                    </button>
+                    <button type="button" class="btn btn-primary w-100 social-btn" id="facebook-btn">
+                        <i class="bi bi-facebook"></i> Facebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sign Up -->
+    <div class="modal fade" id="signup-modal" tabindex="-1" aria-labelledby="signup-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" data-bs-theme="dark">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="signup-title">Sign Up</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signup-form">
+                        <label for="signup-email" class="form-label">Email:</label>
+                        <input type="email" id="signup-email" placeholder="correo@ejemplo.com" required class="form-control mb-3" autocomplete="email">
+
+                        <label for="signup-password" class="form-label">Password (mínimo 6 caracteres):</label>
+                        <input type="password" id="signup-password" placeholder="******" required minlength="6" class="form-control mb-3" autocomplete="new-password">
+
+                        <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Producto (crear / editar) -->
+    <div class="modal fade" id="product-modal" tabindex="-1" aria-labelledby="product-modal-title" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content" data-bs-theme="dark">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="product-modal-title">Nuevo producto</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="product-name" class="form-label">Nombre</label>
+                                <input type="text" id="product-name" class="form-control" required maxlength="100">
+                            </div>
+                            <div class="col-12">
+                                <label for="product-description" class="form-label">Descripción</label>
+                                <textarea id="product-description" class="form-control" rows="3" required maxlength="500"></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="product-price" class="form-label">Precio (MXN)</label>
+                                <input type="number" id="product-price" class="form-control" required min="0" step="0.01">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="product-category" class="form-label">Categoría</label>
+                                <select id="product-category" class="form-select" required>
+                                    <option value="" selected disabled>Elige una…</option>
+                                    <option>Electrónica</option>
+                                    <option>Ropa</option>
+                                    <option>Hogar</option>
+                                    <option>Alimentos</option>
+                                    <option>Juguetes</option>
+                                    <option>Otros</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="product-stock" class="form-label">Existencias</label>
+                                <input type="number" id="product-stock" class="form-control" required min="0" step="1">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="product-images" class="form-label">Imágenes (mínimo 1, máximo 5)</label>
+                                <!-- accept filtra en el selector; el JS vuelve a validar el tipo real -->
+                                <input type="file" id="product-images" class="form-control" accept="image/*" multiple>
+                                <div id="image-counter" class="form-text"></div>
+                                <div id="image-error" class="alert alert-danger py-2 mt-2 mb-0 d-none" role="alert"></div>
+                                <div id="image-previews" class="image-previews mt-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="product-submit">Guardar producto</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de mensajes (toasts) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+    <!-- Bootstrap primero, luego NUESTRO único módulo de entrada -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>
